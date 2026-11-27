@@ -9,12 +9,10 @@ Last reviewed: 2026-11-28 · commit `8b85597`
 ```mermaid
 flowchart LR
   V["Visitor opens the archive"] --> LISTI["3 sample issues from lib/newsletter.ts"]
-  LISTI --> FIL["search title, dek, section and filter All, Issue, Essay, Note"]
-  FIL --> SEL{"selected issue still visible?"}
-  SEL -->|"yes"| SHEET["reading sheet shows the issue"]
-  SEL -->|"no"| FIRST["first visible issue opens"]
-  FIRST --> SHEET
-  SHEET --> PAGEI["/issues/id static page"]
+  LISTI --> FIL["search title, dek, section and filter All, Issue, Essay, Note: only updates the list"]
+  FIL -->|"matches"| ENT["entry list"]
+  FIL -->|"no match"| EMP["No issues match + Show all issues resets search and filter"]
+  ENT -->|"click an issue"| PAGEI["/issues/id static page"]
   PAGEI -->|"unknown id"| NF["404, dynamicParams false"]
   AG["Caller POST /api/mcp"] --> MCP["JSON-RPC: get_all, get_by_id, search over the 3 issues"]
   MCP -->|"unknown id or tool -32602, unknown method -32601, bad JSON -32700"| ERR["JSON-RPC error"]
@@ -25,7 +23,7 @@ flowchart LR
 
 Sources: `components/archive-view.tsx`, `app/issues/[id]/page.tsx`, `lib/newsletter.ts`, `app/api/mcp/route.ts`, `lib/sentry.ts`, `next.config.ts`, `.github/workflows/ci.yml`, `README.md`, `PRODUCT.md`
 
-ข้อเท็จจริงจากโค้ด: ไม่มีการเก็บข้อมูลหรือส่งอีเมล; `/more-projects` เป็น 308 ไป `https://bookchaowalit.com/`; ลำดับ "เลือก issue ที่ถูกซ่อนแล้วเปิดฉบับแรกที่เห็น" อ้างจาก `PRODUCT.md` [ต้องยืนยัน กับ `components/archive-view.tsx`]
+ข้อเท็จจริงจากโค้ด: ไม่มีการเก็บข้อมูลหรือส่งอีเมล; `/more-projects` เป็น 308 ไป `https://bookchaowalit.com/`; การค้นหา/กรองไม่เปิดฉบับใดโดยอัตโนมัติ ต้องคลิกรายการเพื่อเปิด `/issues/[id]`
 
 ## To-Be (PRODUCT.md §Live URL and deploy state)
 
