@@ -3,7 +3,7 @@
 A small newsletter archive page: three authored sample issues you can search (title, dek, section) and filter by
 Issue, Essay or Note, with one issue open on a reading sheet. Sample data only, kept in the code.
 
-Live: https://newsletter.bookchaowalit.com (deployed by Vercel CLI; it lags `main`, see `PRODUCT.md`).
+Live: https://newsletter.bookchaowalit.com (Vercel Git deploy: a push to `main` starts a deploy; see `PRODUCT.md`).
 
 ## What it does not do
 

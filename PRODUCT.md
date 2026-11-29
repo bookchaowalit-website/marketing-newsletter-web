@@ -34,12 +34,7 @@ A portfolio visitor who wants to see a calm editorial archive UI: search, a sect
 ## Live URL and deploy state
 
 - Live: https://newsletter.bookchaowalit.com (HTTP 200 on 2026-10-23).
-- The Vercel project `bookchaowalit-newsletter-frontend` is deployed only by CLI. The last production deploy is the
-  CVE patch (2026-10-23 04:59 UTC, CLI, commit fb32bd3). Its Git link names the old repository
-  (`bookchaowalit/bookchaowalit-newsletter-frontend`), so a push to `main` does not deploy. The L2 commits (truthful
-  MCP route, `lib/newsletter.ts`, tests, Sentry) stay undeployed until the owner reconnects Vercel Git to
-  `bookchaowalit-website/marketing-newsletter-web` (owner action D9); until then the live `/api/mcp` is the old
-  template that answers id 0 and echoes any tool name.
+- The Vercel project `bookchaowalit-newsletter-frontend` is Git-linked to this repository (production branch `main`), so a push to `main` starts a production deploy (production updates once the build succeeds) (verified 2026-11-28 via the Vercel API). Production was at commit 50b5d29 (main HEAD, deployed via Vercel Git) on that date.
 - `NEXT_PUBLIC_SENTRY_DSN` is set on the Vercel project (Sentry project `marketing-newsletter-web`, org
   `personal-yu0`); it takes effect with the next deploy.
 
